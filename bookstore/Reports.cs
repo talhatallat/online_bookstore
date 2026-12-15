@@ -2,38 +2,39 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace bookstore
-{
+namespace bookstore // namespace bookstore contains all the classes related to the bookstore application
+{ // beganing of the namespace body.
     // One completed sale. AmountPaid is the amount after any discount.
-    public class Sale
-    {
-        public Book Book { get; }
-        public int Quantity { get; }
-        public decimal AmountPaid { get; }
+    public class Sale // class Sale has access modifier public, so that it can be accessed from other classes in the bookstore namespace. It represents a completed sale of a book, including the book sold, the quantity sold, and the amount paid by the customer after any discount.
+    { // beganing of the Sale class body.
+        //auto-implemented properties
+        public Book Book { get; } // the book that was sold and get the book object from the Book class
+        public int Quantity { get; } // the number of copies sold and get the quantity of the book sold from the Book class
+        public decimal AmountPaid { get; } // the total amount paid by the customer for this sale, after any discount
 
-        public Sale(Book book, int quantity, decimal amountPaid)
-        {
-            Book = book;
-            Quantity = quantity;
-            AmountPaid = amountPaid;
-        }
-    }
+        public Sale(Book book, int quantity, decimal amountPaid) // parameterized constructor for the Sale class, which takes a Book object, an integer quantity, and a decimal amountPaid as parameters. It initializes the properties of the Sale object with the provided values.
+        { // beganing of the Sale constructor body.
+            Book = book; // assign the book parameter to the Book property of the Sale object
+            Quantity = quantity; // assign the quantity parameter to the Quantity property of the Sale object
+            AmountPaid = amountPaid; // assign the amountPaid parameter to the AmountPaid property of the Sale object
+        } // end of the Sale constructor body.
+    } // end of the Sale class body.
 
-    public class Reports
-    {
+    public class Reports // class Reports has access modifier public, so that it can be accessed from other classes in the bookstore namespace. It contains methods related to generating sales and stock reports for the bookstore application.
+    { // beganing of the Reports class body.
         public const int LowStockThreshold = 5; // alert when a book has fewer copies than this
         public const decimal VatRate = 0.23m; // Irish standard rate. Printed books are zero-rated (0%): set to 0m if your brief says so.
-        private static int receiptCounter = 0;
+        private static int receiptCounter = 0; // counter for receipts issued in this session
 
-        public static List<Sale> Sales { get; } = new List<Sale>();
+        public static List<Sale> Sales { get; } = new List<Sale>(); // list of completed sales for the current session
 
-        public static void RecordSale(Book book, int quantity, decimal amountPaid)
-        {
-            Sales.Add(new Sale(book, quantity, amountPaid));
-        }
+        public static void RecordSale(Book book, int quantity, decimal amountPaid) // method to record a completed sale by adding a new Sale object to the Sales list. It takes a Book object, an integer quantity, and a decimal amountPaid as parameters.
+        { // beganing of the RecordSale method body.
+            Sales.Add(new Sale(book, quantity, amountPaid)); // create a new Sale object with the provided parameters and add it to the Sales list
+        } // end of the RecordSale method body.
 
-        public static void ShowSummary()
-        {
+        public static void ShowSummary() // method to display a summary of sales and stock information for the bookstore application. It prints various statistics and reports to the console, including total revenue, copies sold, low-stock alerts, and revenue by genre.
+        { // beganing of the ShowSummary method body.
             const int width = 52;
             string heavy = new string('=', width);
             string light = new string('-', width);
@@ -90,7 +91,7 @@ namespace bookstore
             Console.WriteLine($"LOW-STOCK ALERTS (fewer than {LowStockThreshold} copies)");
             Console.WriteLine(light);
 
-            var lowStock = Inventory.BookList
+            var lowStock = Inventory.BookList // get the list of books with low stock by filtering the Inventory.BookList for books with a quantity less than the LowStockThreshold, and then ordering them by quantity in ascending order
                 .Where(b => b.Quantity < LowStockThreshold)
                 .OrderBy(b => b.Quantity)
                 .ToList();
@@ -109,19 +110,20 @@ namespace bookstore
             }
 
             Console.WriteLine(heavy);
-        }
+        } // end of the ShowSummary method body.
 
-        public static void PrintReceipt(string accountType, List<(Book book, int amount, decimal total, decimal discount, decimal toPay)> basket)
-        {
-            receiptCounter++;
+        // Print a receipt for the current basket of books purchased by the user
+        public static void PrintReceipt(string accountType, List<(Book book, int amount, decimal total, decimal discount, decimal toPay)> basket) // method to print a receipt for the current basket of books purchased by the user. It takes the account type (Customer or Staff) and a list of tuples representing the books in the basket, including the book object, amount, total price, discount, and amount to pay.
+        { // beganing of the PrintReceipt method body.
+            receiptCounter++; // increment the receipt counter for each receipt printed in the current session
 
-            decimal subtotal = basket.Sum(c => c.total);
-            decimal discount = basket.Sum(c => c.discount);
-            decimal toPay = basket.Sum(c => c.toPay);
+            decimal subtotal = basket.Sum(c => c.total); // calculate the subtotal by summing the total price of each book in the basket
+            decimal discount = basket.Sum(c => c.discount); // calculate the total discount by summing the discount for each book in the basket
+            decimal toPay = basket.Sum(c => c.toPay); // calculate the total amount to pay by summing the amount to pay for each book in the basket
 
             // Prices include VAT, so work the VAT out of the amount paid
-            decimal net = Math.Round(toPay / (1 + VatRate), 2);
-            decimal vat = toPay - net;
+            decimal net = Math.Round(toPay / (1 + VatRate), 2); // calculate the net amount (excluding VAT) by dividing the total amount to pay by (1 + VAT rate) and rounding to 2 decimal places
+            decimal vat = toPay - net; // calculate the VAT amount by subtracting the net amount from the total amount to pay
 
             string heavy = new string('=', 44);
             string light = new string('-', 44);
@@ -149,6 +151,7 @@ namespace bookstore
             {
                 Console.WriteLine($"{"Staff discount",-30}{"-" + Money(discount),14}");
             }
+            else {Console.WriteLine($"{"No discount applied",-30}{Money(0),14}");}
             Console.WriteLine(heavy);
             Console.WriteLine($"{"TOTAL PAYABLE",-30}{Money(toPay),14}");
             Console.WriteLine(heavy);
@@ -160,21 +163,21 @@ namespace bookstore
             Console.WriteLine(Centre("Thank you for shopping with us!", 44));
             Console.WriteLine(Centre("Keep this receipt for your records.", 44));
             Console.WriteLine(heavy);
-        }
+        } // end of the PrintReceipt method body.
 
-        private static string Money(decimal value)
-        {
-            return "€" + value.ToString("0.00");
-        }
+        private static string Money(decimal value) // method to format a decimal value as a currency string with the Euro symbol (€) and two decimal places
+        { // beganing of the Money method body.
+            return "€" + value.ToString("0.00"); // concatenate the Euro symbol (€) with the string representation of the decimal value formatted to two decimal places
+        } // end of the Money method body.
 
-        private static string Centre(string text, int width)
-        {
-            return text.PadLeft((width + text.Length) / 2).PadRight(width);
-        }
+        private static string Centre(string text, int width) // method to center-align the text within a specified width
+        { // beganing of the Centre method body.
+            return text.PadLeft((width + text.Length) / 2).PadRight(width); // PadLeft() method adds spaces to the left of the text to center it within the specified width, and PadRight() method adds spaces to the right of the text to ensure it occupies the full width.
+        } // end of the Centre method body.
 
-        private static string Shorten(string text, int max)
-        {
-            return text.Length <= max ? text : text.Substring(0, max - 2) + "..";
-        }
-    }
-}
+        private static string Shorten(string text, int max) // method to shorten the text if it exceeds the maximum length
+        { // beganing of the Shorten method body.
+            return text.Length <= max ? text : text.Substring(0, max - 2) + ".."; // if the text is longer than the maximum length, return the substring of the text from index 0 to max - 2 and add ".." at the end
+        } // end of the Shorten method body.
+    } // end of the Reports class body.
+} // end of the namespace body.

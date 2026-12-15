@@ -1,4 +1,4 @@
-# Csharp Bookstore System
+# Online Bookstore System (OOP)
 
 A console-based online bookstore built in C#. It loads a catalogue of books from a CSV dataset, supports searching and browsing, handles multi-item purchases with a single VAT receipt, and generates sales and stock reports.
 
@@ -39,8 +39,8 @@ bookstore/
 **Requirements:** .NET 6.0 or later (or .NET Framework 4.7.2+), Visual Studio 2022 or the `dotnet` CLI.
 
 ```bash
-git clone https://github.com/<your-username>/csharp-bookstore-system.git
-cd csharp-bookstore-system
+git clone https://github.com/talhatallat/online_bookstore
+cd online_bookstore
 dotnet run
 ```
 

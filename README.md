@@ -19,9 +19,8 @@ A console-based online bookstore built in C#. It loads a catalogue of books from
 - **Static services:** `Inventory` and `Reports` manage shared state for the whole program.
 - **Separation of concerns:** data loading, user behaviour, reporting and the entry point live in separate classes.
 
-## UML Diagram 
-<img src="https://raw.githubusercontent.com/talhatallat/csharp-bookstore-system/main/uml.png" alt="UML diagram of the bookstore system" width="600"/>
-![UML Class Diagram](../UML%20Class%20Diagram.png)
+## UML Diagram
+<img width="2869" height="2929" alt="UML Class Diagram" src="https://github.com/user-attachments/assets/798657e5-2998-4d4a-bd41-f3de5f46ba61" />
 
 ## Project structure
 

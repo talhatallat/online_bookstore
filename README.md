@@ -2,6 +2,13 @@
 
 A console-based online bookstore built in C#. It loads a catalogue of books from a CSV dataset, supports searching and browsing, handles multi-item purchases with a single VAT receipt, and generates sales and stock reports.
 
+### Receipt
+<img width="413" height="495" alt="image" src="https://github.com/user-attachments/assets/1874b200-f8bc-4427-8681-9ed3243c4746" />
+
+### SALES AND STOCK REPORT
+<img width="487" height="493" alt="image" src="https://github.com/user-attachments/assets/4c635c7f-1441-49c2-81df-1770cb07d9e9" />
+
+
 ## Features
 
 - **Role-based users:** an abstract `Users` base class with `Customers` (standard pricing) and `Staff` (5% discount) subclasses.
